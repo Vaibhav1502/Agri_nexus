@@ -29,7 +29,7 @@ class SplashController extends GetxController {
 
     Get.put(NetworkController(), permanent: true);
   Get.put(GlobalController(), permanent: true);
-  Get.put(UpdateController());
+  //Get.put(UpdateController());
   // Put AuthController and tell GetX to wait until its onReady is called.
   // We will make it permanent here.
   await Get.putAsync(() => AuthController().init(), permanent: true);
