@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
+<key>NSAppTransportSecurity</key>
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
@@ -45,5 +46,27 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	 <key>NSAllowsArbitraryLoads</key>
+    <true/>
+	<!-- Permission to save images/files to Photo Library -->
+<key>NSPhotoLibraryAddUsageDescription</key>
+<string>This app needs access to save downloaded invoices and product images.</string>
+
+<!-- Permission to read from Photo Library (if you allow uploading profile pics) -->
+<key>NSPhotoLibraryUsageDescription</key>
+<string>This app needs access to your photo library to upload profile pictures.</string>
+
+<!-- Permission to access Camera (if applicable) -->
+<key>NSCameraUsageDescription</key>
+<string>This app needs access to the camera to take profile pictures.</string>
+<key>LSApplicationQueriesSchemes</key>
+<array>
+  <string>https</string>
+  <string>http</string>
+  <string>whatsapp</string>
+  <string>fb</string>
+  <string>instagram</string>
+  <string>youtube</string>
+</array>
 </dict>
 </plist>
