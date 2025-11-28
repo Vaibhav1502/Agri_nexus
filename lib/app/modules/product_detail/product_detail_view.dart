@@ -4,6 +4,7 @@ import 'package:agri_nexus_ht/app/data/models/offer_model.dart';
 import 'package:agri_nexus_ht/app/modules/cart/cart_controller.dart';
 import 'package:agri_nexus_ht/app/modules/product_detail/widgets/full_screen_image_gallery.dart';
 import 'package:agri_nexus_ht/app/modules/wishlist/wishlist_controller.dart';
+import 'package:agri_nexus_ht/app/widgets/bouncing_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
@@ -56,23 +57,30 @@ class ProductDetailView extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: SizedBox(
             width: double.infinity,
-            child: FloatingActionButton.extended(
+            child: BouncingButton(
+              // The logic goes here now
               onPressed: () {
                 cartController.addToCart(product.id);
               },
-              backgroundColor: Theme.of(context).primaryColor,
-              icon: const Icon(Icons.shopping_cart_checkout, color: Colors.white),
-              label: const Text(
-                "Add to Cart",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+            child: AbsorbPointer(
+              child: FloatingActionButton.extended(
+                onPressed: () {
+                 // cartController.addToCart(product.id);
+                },
+                backgroundColor: Theme.of(context).primaryColor,
+                icon: const Icon(Icons.shopping_cart_checkout, color: Colors.white),
+                label: const Text(
+                  "Add to Cart",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),
           ),
-        );
+        ));
       }),
       body: Obx(() {
         if (controller.isLoading.value) {
@@ -399,7 +407,7 @@ class ProductDetailView extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.local_offer_outlined, color: Get.theme.primaryColor, size: 20),
+          Icon(Icons.local_offer_outlined, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -465,7 +473,7 @@ class ProductDetailView extends StatelessWidget {
           Expanded(
             child: Text(
               value,
-              style: TextStyle(fontSize: 15, color: Colors.grey.shade900),
+              style: TextStyle(fontSize: 15),
             ),
           ),
         ],
@@ -518,7 +526,7 @@ class ProductDetailView extends StatelessWidget {
                     Text(
                       "₹${related.displayPrice.toStringAsFixed(2)}",
                       style: TextStyle(
-                        color: Get.theme.primaryColor,
+                        //color: Get.theme.primaryColor,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

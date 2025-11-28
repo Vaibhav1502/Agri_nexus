@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:agri_nexus_ht/app/services/storage_service.dart';
+import 'package:agri_nexus_ht/utils/custom_toast.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -58,7 +59,8 @@ class WishlistController extends GetxController {
 
       final data = json.decode(response.body);
       if (response.statusCode == 200 && data['success'] == true) {
-        Get.snackbar('Success', data['message'] ?? 'Added to wishlist ❤️');
+        CustomToast.showSuccess("Item Added", "Added to wishlist ❤️ ");
+        //Get.snackbar('Success', data['message'] ?? 'Added to wishlist ❤️');
         fetchWishlist(); // Refresh list
       } else {
         Get.snackbar('Error', data['message'] ?? 'Failed to add');
@@ -84,7 +86,8 @@ Future<void> removeFromWishlist(int productId) async {
     final data = json.decode(response.body);
 
     if (response.statusCode == 200 && data['success'] == true) {
-      Get.snackbar('Removed', data['message'] ?? 'Removed from wishlist 💔');
+      CustomToast.showSuccess("Item Removed", "Removed from wishlist 💔");
+      //Get.snackbar('Removed', data['message'] ?? 'Removed from wishlist 💔');
       fetchWishlist(); // Refresh the list after removal
     } else {
       Get.snackbar('Error', data['message'] ?? 'Failed to remove');
@@ -109,7 +112,8 @@ Future<void> clearWishlist() async {
     final data = json.decode(response.body);
     if (response.statusCode == 200 && data['success'] == true) {
       wishlistItems.clear(); // instantly clear UI
-      Get.snackbar('Cleared', data['message'] ?? 'Wishlist cleared successfully');
+      CustomToast.showSuccess("Cleared", "Wishlist cleared");
+     // Get.snackbar('Cleared', data['message'] ?? 'Wishlist cleared successfully');
     } else {
       Get.snackbar('Error', data['message'] ?? 'Failed to clear wishlist');
     }

@@ -1,6 +1,8 @@
 // app/controllers/auth_controller.dart
 
 import 'dart:convert';
+import 'package:agri_nexus_ht/app/routes/app_pages.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../services/storage_service.dart'; // Make sure the path is correct
 
@@ -122,5 +124,28 @@ class AuthController extends GetxController {
   Future<void> clearUser() async {
     currentUser.value = null;
     await storageService.clearUser();
+  }
+
+   Future<void> forceLogout() async {
+    print("🚨 Session Expired. Logging out...");
+    
+    // 1. Clear Storage
+    await storageService.clearToken();
+    await storageService.clearUser();
+    
+    // 2. Clear Local State
+    currentUser.value = null;
+    
+    // 3. Navigate to Login
+    Get.offAllNamed(AppRoutes.login);
+    
+    // 4. Show Message
+    Get.snackbar(
+      "Session Expired", 
+      "Please log in again to continue.",
+      backgroundColor: Colors.red,
+      colorText: Colors.white,
+      duration: const Duration(seconds: 3),
+    );
   }
 }

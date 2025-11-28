@@ -3,6 +3,7 @@
 import 'package:agri_nexus_ht/app/data/models/category_model.dart';
 import 'package:agri_nexus_ht/app/modules/home/category_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 
 class AllCategoriesView extends StatelessWidget {
@@ -27,19 +28,27 @@ class AllCategoriesView extends StatelessWidget {
 
         return RefreshIndicator(
           onRefresh: () => controller.fetchCategories(),
-          child: GridView.builder(
-            padding: const EdgeInsets.all(16.0),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, // 2 cards per row
-              crossAxisSpacing: 16,
-              mainAxisSpacing: 16,
-              childAspectRatio: 1.0, // Makes the cards square
+          child: AnimationLimiter(
+            child: GridView.builder(
+              padding: const EdgeInsets.all(16.0),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2, // 2 cards per row
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
+                childAspectRatio: 1.0, // Makes the cards square
+              ),
+              itemCount: controller.categories.length,
+              itemBuilder: (context, index) {
+                final category = controller.categories[index];
+                return AnimationConfiguration.staggeredGrid(
+                   position: index,
+                  duration: const Duration(milliseconds: 500),
+                  columnCount: 2, // Must match crossAxisCount
+                  child: ScaleAnimation( // You can try SlideAnimation or FadeInAnimation
+                    child: FadeInAnimation(
+                  child: _buildCategoryCard(category))));
+              },
             ),
-            itemCount: controller.categories.length,
-            itemBuilder: (context, index) {
-              final category = controller.categories[index];
-              return _buildCategoryCard(category);
-            },
           ),
         );
       }),
@@ -74,7 +83,7 @@ class AllCategoriesView extends StatelessWidget {
               child: Icon(
                 Icons.category_rounded, // Placeholder icon
                 size: 35,
-                color: Get.theme.primaryColor,
+                //color: Get.theme.primaryColor,
               ),
             ),
             const SizedBox(height: 12),

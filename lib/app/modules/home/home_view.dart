@@ -15,6 +15,7 @@ import 'package:agri_nexus_ht/app/widgets/offline_widget.dart';
 import 'package:agri_nexus_ht/utils/url_launcher_helper.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 import 'home_controller.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -62,7 +63,7 @@ class HomeView extends StatelessWidget {
   leading: Padding(
     padding: const EdgeInsets.all(8.0), // Add a little padding
     child: Image.asset(
-      'assets/logo.png',
+      'assets/Jai_shree_International.png',
       fit: BoxFit.contain, // Ensure it fits within the box
     ),
   ),
@@ -330,52 +331,62 @@ class HomeView extends StatelessWidget {
 
                   return SizedBox(
                     height: 120,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: categoryController.categories.length,
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      itemBuilder: (context, index) {
-                        final category = categoryController.categories[index];
-                        return GestureDetector(
-                         onTap: () {
-      // 👇 --- THIS IS THE FIX --- 👇
-      // Pass the category's slug as the argument.
-      // Make sure the slug is not null or empty before navigating.
-      if (category.slug != null && category.slug!.isNotEmpty) {
-        Get.toNamed('/category-detail', arguments: category.slug);
-      } else {
-        // Fallback or show an error if slug is missing
-        Get.snackbar("Error", "Cannot open this category.");
-      }
-      // 👆 --- END OF FIX --- 👆
-                         },
-                          child: Container(
-                            width: 100,
-                            margin: const EdgeInsets.only(right: 10),
-                            child: Column(
-                              children: [
-                                CircleAvatar(
-                                  radius: 35,
-                                  //backgroundColor: Colors.green.shade100,
-                                  child: Icon(
-                                    Icons.agriculture,
-                                    //color: Colors.green.shade700,
-                                    size: 35,
-                                  ),
+                    child: AnimationLimiter(
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: categoryController.categories.length,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        itemBuilder: (context, index) {
+                          final category = categoryController.categories[index];
+                          return AnimationConfiguration.staggeredGrid(
+                            position: index,
+            duration: const Duration(milliseconds: 500), // Animation speed
+            columnCount: 2, // Matches your crossAxisCount
+            child: ScaleAnimation( // Options: SlideAnimation, FadeInAnimation, ScaleAnimation
+              child: FadeInAnimation(
+                            child: GestureDetector(
+                             onTap: () {
+                              // 👇 --- THIS IS THE FIX --- 👇
+                              // Pass the category's slug as the argument.
+                              // Make sure the slug is not null or empty before navigating.
+                              if (category.slug != null && category.slug!.isNotEmpty) {
+                                Get.toNamed('/category-detail', arguments: category.slug);
+                              } else {
+                                // Fallback or show an error if slug is missing
+                                Get.snackbar("Error", "Cannot open this category.");
+                              }
+                              // 👆 --- END OF FIX --- 👆
+                             },
+                              child: Container(
+                                width: 100,
+                                margin: const EdgeInsets.only(right: 10),
+                                child: Column(
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 35,
+                                      //backgroundColor: Colors.green.shade100,
+                                      child: Icon(
+                                        Icons.agriculture,
+                                        //color: Colors.green.shade700,
+                                        size: 35,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      category.name,
+                                      textAlign: TextAlign.center,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(fontSize: 12),
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  category.name,
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(fontSize: 12),
-                                ),
-                              ],
+                              ),
                             ),
-                          ),
-                        );
-                      },
+                          )
+                        ));
+                        },
+                      ),
                     ),
                   );
                 }),
@@ -412,116 +423,126 @@ class HomeView extends StatelessWidget {
 
                   return SizedBox(
                     height: 230,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: featuredController.featuredProducts.length,
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      itemBuilder: (context, index) {
-                        final product = featuredController.featuredProducts[index];
-                        return GestureDetector(
-                          onTap: () => Get.toNamed('/product-detail', arguments: product.id),
-                          child: Container(
-                            width: 160,
-                            margin: const EdgeInsets.only(right: 12),
-                            child: Card(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              elevation: 3,
-                              child: Stack(
-                                children: [
-                                  Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                    child: AnimationLimiter(
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: featuredController.featuredProducts.length,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        itemBuilder: (context, index) {
+                          final product = featuredController.featuredProducts[index];
+                          return AnimationConfiguration.staggeredGrid(
+                            position: index,
+            duration: const Duration(milliseconds: 500), // Animation speed
+            columnCount: 2, // Matches your crossAxisCount
+            child: ScaleAnimation( // Options: SlideAnimation, FadeInAnimation, ScaleAnimation
+              child: FadeInAnimation(
+                            child: GestureDetector(
+                              onTap: () => Get.toNamed('/product-detail', arguments: product.id),
+                              child: Container(
+                                width: 160,
+                                margin: const EdgeInsets.only(right: 12),
+                                child: Card(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  elevation: 3,
+                                  child: Stack(
                                     children: [
-                                      Expanded(
-                                        child: ClipRRect(
-                                          borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-                                          child: Container(
-                                            color: Colors.white,
-                                            child: Image.network(
-                                              product.image ?? '',
-                                              
-                                              width: double.infinity,
-                                              fit: BoxFit.contain,
-                                              errorBuilder: (_, __, ___) => Container(
-                                                color: Colors.grey.shade200,
-                                                child: const Icon(Icons.image_not_supported),
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Expanded(
+                                            child: ClipRRect(
+                                              borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                                              child: Container(
+                                                color: Colors.white,
+                                                child: Image.network(
+                                                  product.image ?? '',
+                                                  
+                                                  width: double.infinity,
+                                                  fit: BoxFit.contain,
+                                                  errorBuilder: (_, __, ___) => Container(
+                                                    color: Colors.grey.shade200,
+                                                    child: const Icon(Icons.image_not_supported),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
+                                          Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  product.name,
+                                                  maxLines: 1,
+                                                  overflow: TextOverflow.ellipsis,
+                                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                                                ),
+                                                const SizedBox(height: 4),
+                                                Text(
+                                                  "₹${product.displayPrice.toStringAsFixed(2)}",
+                                                  style: const TextStyle(color: Colors.green, fontWeight: FontWeight.bold),
+                                                ),
+                                                Text(
+                                                  "${product.discountPercentage}% off",
+                                                  style: const TextStyle(color: Colors.red, fontSize: 12),
+                                                ),
+                                                const SizedBox(height: 8),
+                                                AddToCartButton(
+                                                    productId: product.id,
+                                                    cartController: cartController,
+                                                  ),
+                                                // SizedBox(
+                                                //   width: double.infinity,
+                                                //   child: ElevatedButton(
+                                                //     onPressed: () {
+                                                //       cartController.addToCart(product.id, quantity: 1);
+                                                //     },
+                                                //     style: ElevatedButton.styleFrom(
+                                                //      // backgroundColor: Colors.green,
+                                                //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                                //       padding: const EdgeInsets.symmetric(vertical: 10),
+                                                //     ),
+                                                //     child: const Text("Add to Cart", style: TextStyle(color: Colors.white, fontSize: 14)),
+                                                //   ),
+                                                // ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              product.name,
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                                      Positioned(
+                                        right: 8,
+                                        top: 8,
+                                        child: Obx(() {
+                                          bool isInWishlist = wishlistController.wishlistItems
+                                              .any((item) => item['id'] == product.id);
+                                          return IconButton(
+                                            icon: Icon(
+                                              isInWishlist ? Icons.favorite : Icons.favorite_border,
+                                              color: Colors.red,
                                             ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              "₹${product.displayPrice.toStringAsFixed(2)}",
-                                              style: const TextStyle(color: Colors.green, fontWeight: FontWeight.bold),
-                                            ),
-                                            Text(
-                                              "${product.discountPercentage}% off",
-                                              style: const TextStyle(color: Colors.red, fontSize: 12),
-                                            ),
-                                            const SizedBox(height: 8),
-                                            AddToCartButton(
-  productId: product.id,
-  cartController: cartController,
-),
-                                            // SizedBox(
-                                            //   width: double.infinity,
-                                            //   child: ElevatedButton(
-                                            //     onPressed: () {
-                                            //       cartController.addToCart(product.id, quantity: 1);
-                                            //     },
-                                            //     style: ElevatedButton.styleFrom(
-                                            //      // backgroundColor: Colors.green,
-                                            //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                            //       padding: const EdgeInsets.symmetric(vertical: 10),
-                                            //     ),
-                                            //     child: const Text("Add to Cart", style: TextStyle(color: Colors.white, fontSize: 14)),
-                                            //   ),
-                                            // ),
-                                          ],
-                                        ),
+                                            onPressed: () {
+                                              if (isInWishlist) {
+                                                wishlistController.removeFromWishlist(product.id);
+                                              } else {
+                                                wishlistController.addToWishlist(product.id);
+                                              }
+                                            },
+                                          );
+                                        }),
                                       ),
                                     ],
                                   ),
-                                  Positioned(
-                                    right: 8,
-                                    top: 8,
-                                    child: Obx(() {
-                                      bool isInWishlist = wishlistController.wishlistItems
-                                          .any((item) => item['id'] == product.id);
-                                      return IconButton(
-                                        icon: Icon(
-                                          isInWishlist ? Icons.favorite : Icons.favorite_border,
-                                          color: Colors.red,
-                                        ),
-                                        onPressed: () {
-                                          if (isInWishlist) {
-                                            wishlistController.removeFromWishlist(product.id);
-                                          } else {
-                                            wishlistController.addToWishlist(product.id);
-                                          }
-                                        },
-                                      );
-                                    }),
-                                  ),
-                                ],
+                                ),
                               ),
                             ),
                           ),
-                        );
-                      },
+                        ));
+                        },
+                      ),
                     ),
                   );
                 }),
@@ -553,138 +574,148 @@ class HomeView extends StatelessWidget {
                       );
                     }
 
-                    return GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                        childAspectRatio: 0.72,
-                      ),
-                      itemCount: controller.products.length,
-                      itemBuilder: (context, index) {
-                        final product = controller.products[index];
-                        return GestureDetector(
-                          onTap: () {
-                            Get.toNamed('/product-detail', arguments: product.id);
-                          },
-                          child: Card(
-                            
-                            elevation: 4,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Stack(
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                    return AnimationLimiter(
+                      child: GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                          childAspectRatio: 0.72,
+                        ),
+                        itemCount: controller.products.length,
+                        itemBuilder: (context, index) {
+                          final product = controller.products[index];
+                          return AnimationConfiguration.staggeredGrid(
+                             position: index,
+            duration: const Duration(milliseconds: 500), // Animation speed
+            columnCount: 2, // Matches your crossAxisCount
+            child: ScaleAnimation( // Options: SlideAnimation, FadeInAnimation, ScaleAnimation
+              child: FadeInAnimation(
+                            child: GestureDetector(
+                              onTap: () {
+                                Get.toNamed('/product-detail', arguments: product.id);
+                              },
+                              child: Card(
+                                
+                                elevation: 4,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Stack(
                                   children: [
-                                    Expanded(
-                                      child: ClipRRect(
-                                        borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-                                        child: Container(
-                                          color: Colors.white,
-                                          child: Image.network(
-                                            product.image ?? '',
-                                            
-                                            width: double.infinity,
-                                            fit: BoxFit.contain,
-                                            errorBuilder: (_, __, ___) => Container(
-                                              color: Colors.grey.shade200,
-                                              child: const Icon(Icons.image_not_supported),
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Expanded(
+                                          child: ClipRRect(
+                                            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                                            child: Container(
+                                              color: Colors.white,
+                                              child: Image.network(
+                                                product.image ?? '',
+                                                
+                                                width: double.infinity,
+                                                fit: BoxFit.contain,
+                                                errorBuilder: (_, __, ___) => Container(
+                                                  color: Colors.grey.shade200,
+                                                  child: const Icon(Icons.image_not_supported),
+                                                ),
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            product.name,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-                                          ),
-                                          const SizedBox(height: 4),
-                                           // 👇 --- THIS IS THE UI UPDATE --- 👇
-                    // Display Category > Subcategory if subcategory exists
-                    Text(
-                      product.subcategory != null
-                          ? "${product.categoryName} > ${product.subcategory!.name}"
-                          : product.categoryName ?? "", // Fallback to just category name
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
-                    ),
-                    // 👆 --- END OF UI UPDATE --- 👆
-                                          const SizedBox(height: 6),
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                "₹${product.displayPrice.toStringAsFixed(2)}", // Use the new getter,
-                                                style: const TextStyle(color: Colors.green, fontWeight: FontWeight.bold),
+                                                product.name,
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                                               ),
-                                              Text(
-                                                "${product.discountPercentage}% off",
-                                                style: const TextStyle(color: Colors.red, fontSize: 12),
+                                              const SizedBox(height: 4),
+                                               // 👇 --- THIS IS THE UI UPDATE --- 👇
+                                                  // Display Category > Subcategory if subcategory exists
+                                                  Text(
+                                                    product.subcategory != null
+                              ? "${product.categoryName} > ${product.subcategory!.name}"
+                              : product.categoryName ?? "", // Fallback to just category name
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                                                  ),
+                                                  // 👆 --- END OF UI UPDATE --- 👆
+                                              const SizedBox(height: 6),
+                                              Row(
+                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                children: [
+                                                  Text(
+                                                    "₹${product.displayPrice.toStringAsFixed(2)}", // Use the new getter,
+                                                    style: const TextStyle(color: Colors.green, fontWeight: FontWeight.bold),
+                                                  ),
+                                                  Text(
+                                                    "${product.discountPercentage}% off",
+                                                    style: const TextStyle(color: Colors.red, fontSize: 12),
+                                                  ),
+                                                ],
                                               ),
+                                              const SizedBox(height: 8),
+                                              AddToCartButton(
+                                                    productId: product.id,
+                                                    cartController: cartController,
+                                                  ),
+                                              // SizedBox(
+                                              //   width: double.infinity,
+                                              //   child: ElevatedButton(
+                                              //     onPressed: () {
+                                              //       cartController.addToCart(product.id, quantity: 1);
+                                              //     },
+                                              //     style: ElevatedButton.styleFrom(
+                                              //       //backgroundColor: Colors.green,
+                                              //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                              //       padding: const EdgeInsets.symmetric(vertical: 10),
+                                              //     ),
+                                              //     child: const Text("Add to Cart", style: TextStyle(color: Colors.white, fontSize: 14)),
+                                              //   ),
+                                              // ),
                                             ],
                                           ),
-                                          const SizedBox(height: 8),
-                                          AddToCartButton(
-  productId: product.id,
-  cartController: cartController,
-),
-                                          // SizedBox(
-                                          //   width: double.infinity,
-                                          //   child: ElevatedButton(
-                                          //     onPressed: () {
-                                          //       cartController.addToCart(product.id, quantity: 1);
-                                          //     },
-                                          //     style: ElevatedButton.styleFrom(
-                                          //       //backgroundColor: Colors.green,
-                                          //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                          //       padding: const EdgeInsets.symmetric(vertical: 10),
-                                          //     ),
-                                          //     child: const Text("Add to Cart", style: TextStyle(color: Colors.white, fontSize: 14)),
-                                          //   ),
-                                          // ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
+                                    ),
+                                    Positioned(
+                                      right: 8,
+                                      top: 8,
+                                      child: Obx(() {
+                                        bool isInWishlist = wishlistController.wishlistItems
+                                            .any((item) => item['id'] == product.id);
+                                        return IconButton(
+                                          icon: Icon(
+                                            isInWishlist ? Icons.favorite : Icons.favorite_border,
+                                            color: Colors.red,
+                                          ),
+                                          onPressed: () {
+                                            if (isInWishlist) {
+                                              wishlistController.removeFromWishlist(product.id);
+                                            } else {
+                                              wishlistController.addToWishlist(product.id);
+                                            }
+                                          },
+                                        );
+                                      }),
                                     ),
                                   ],
                                 ),
-                                Positioned(
-                                  right: 8,
-                                  top: 8,
-                                  child: Obx(() {
-                                    bool isInWishlist = wishlistController.wishlistItems
-                                        .any((item) => item['id'] == product.id);
-                                    return IconButton(
-                                      icon: Icon(
-                                        isInWishlist ? Icons.favorite : Icons.favorite_border,
-                                        color: Colors.red,
-                                      ),
-                                      onPressed: () {
-                                        if (isInWishlist) {
-                                          wishlistController.removeFromWishlist(product.id);
-                                        } else {
-                                          wishlistController.addToWishlist(product.id);
-                                        }
-                                      },
-                                    );
-                                  }),
-                                ),
-                              ],
+                              ),
                             ),
                           ),
-                        );
-                      },
+            ));
+                        },
+                      ),
                     );
                   }),
                 ),

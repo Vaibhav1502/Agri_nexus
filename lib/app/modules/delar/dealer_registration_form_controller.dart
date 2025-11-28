@@ -38,7 +38,7 @@ class DealerRegistrationFormController extends GetxController {
     
        // Basic validation
     if (businessNameController.text.trim().isEmpty ||
-        gstController.text.trim().isEmpty ||
+        
         addressController.text.trim().isEmpty) {
       Get.snackbar("Input Required", "Please fill in all required fields.");
       return;

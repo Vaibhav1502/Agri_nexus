@@ -105,75 +105,85 @@ class MainHomeView extends StatelessWidget {
               ],
             ),
             body: pages[controller.selectedIndex.value],
-            bottomNavigationBar: BottomNavigationBar(
-              currentIndex: controller.selectedIndex.value,
-              onTap: controller.changeTab,
-              //selectedItemColor: Colors.green,
-              unselectedItemColor: Colors.grey,
-              type: BottomNavigationBarType.fixed,
-              items: [
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.home_outlined),
-                  activeIcon: Icon(Icons.home),
-                  label: 'Home',
-                ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.dashboard_customize_outlined),
-                  activeIcon: Icon(Icons.dashboard),
-                  label: 'Products',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.favorite_border),
-                  activeIcon: Icon(Icons.favorite, color: Colors.red),
-                  label: 'Wishlist',
-                ),
-      
-                // 🛒 Cart with badge
-                BottomNavigationBarItem(
-                  icon: Obx(() {
-                    final count = cartController.cartCount;
-                    return Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        const Icon(Icons.shopping_cart),
-                        if (count > 0)
-                          Positioned(
-                            right: -6,
-                            top: -4,
-                            child: Container(
-                              padding: const EdgeInsets.all(3),
-                              decoration: const BoxDecoration(
-                                color: Colors.red,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Text(
-                                count.toString(),
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    );
-                  }),
-                  label: 'Cart',
-                ),
-      
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.receipt_long_outlined),
-                  activeIcon: Icon(Icons.receipt_long, color: Colors.green),
-                  label: 'Orders',
-                ),
-                const BottomNavigationBarItem(
-                  icon: Icon(Icons.person_outline),
-                  activeIcon: Icon(Icons.person),
-                  label: 'Profile',
-                ),
-              ],
-            ),
+            // Inside MainHomeView build method...
+
+// ... existing Scaffold wrapper ...
+
+bottomNavigationBar: NavigationBarTheme(
+  data: NavigationBarThemeData(
+    indicatorColor: const Color(0xFFC8E6C9), // 🌿 The "Wow" Pill Color
+    labelTextStyle: WidgetStateProperty.all(
+      const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+    ),
+    iconTheme: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
+        return const IconThemeData(color: Color(0xFF1B5E20)); // Active Icon Color
+      }
+      return const IconThemeData(color: Color(0xFF546E7A)); // Inactive Icon Color
+    }),
+  ),
+  child: NavigationBar(
+    height: 70, // Slightly taller for a premium feel
+    elevation: 2,
+    //backgroundColor: Colors.white,
+    selectedIndex: controller.selectedIndex.value,
+    onDestinationSelected: (index) => controller.changeTab(index),
+    animationDuration: const Duration(milliseconds: 600), // Smooth animation
+    destinations: [
+      const NavigationDestination(
+        icon: Icon(Icons.home_outlined),
+        selectedIcon: Icon(Icons.home),
+        label: 'Home',
+      ),
+      const NavigationDestination(
+        icon: Icon(Icons.dashboard_customize_outlined),
+        selectedIcon: Icon(Icons.dashboard),
+        label: 'Products',
+      ),
+      const NavigationDestination(
+        icon: Icon(Icons.favorite_border),
+        selectedIcon: Icon(Icons.favorite, color: Colors.red), // Heart turns red inside the green pill
+        label: 'Wishlist',
+      ),
+
+      // 🛒 Cart with Modern Badge
+      NavigationDestination(
+        icon: Obx(() {
+          final count = cartController.cartCount;
+          return Badge(
+            isLabelVisible: count > 0,
+            label: Text(count.toString()),
+            backgroundColor: Colors.red,
+            textColor: Colors.white,
+            child: const Icon(Icons.shopping_cart_outlined),
+          );
+        }),
+        selectedIcon: Obx(() {
+          final count = cartController.cartCount;
+          return Badge(
+            isLabelVisible: count > 0,
+            label: Text(count.toString()),
+            backgroundColor: Colors.red,
+            textColor: Colors.white,
+            child: const Icon(Icons.shopping_cart),
+          );
+        }),
+        label: 'Cart',
+      ),
+
+      const NavigationDestination(
+        icon: Icon(Icons.receipt_long_outlined),
+        selectedIcon: Icon(Icons.receipt_long),
+        label: 'Orders',
+      ),
+      const NavigationDestination(
+        icon: Icon(Icons.person_outline),
+        selectedIcon: Icon(Icons.person),
+        label: 'Profile',
+      ),
+    ],
+  ),
+),
           );
           
         }),

@@ -1,3 +1,4 @@
+import 'package:agri_nexus_ht/utils/custom_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,7 +8,7 @@ import 'login_controller.dart';
 class LoginView extends StatelessWidget {
   final controller = Get.put(LoginController());
    final _formKey = GlobalKey<FormState>();
-  final emailController = TextEditingController();
+  final identifierController = TextEditingController(); 
   final passwordController = TextEditingController();
 
   LoginView({super.key});
@@ -73,19 +74,33 @@ class LoginView extends StatelessWidget {
                         children: [
                           const SizedBox(height: 30),
                           TextFormField(
-                            controller: emailController,
+                            controller: identifierController,
                             decoration: const InputDecoration(
-                               labelText: "Email Address *",
-                              hintText: "Email Address",
-                              prefixIcon: Icon(Icons.email_outlined),
+                               labelText: "Email or Phone Number *",
+                              hintText: "Enter email or 10-digit phone",
+                              prefixIcon: Icon(Icons.person_outline),
                             ),
-                            keyboardType: TextInputType.emailAddress,
+                            keyboardType: TextInputType.text,
                           validator: (value) {
-                            if (value == null || !GetUtils.isEmail(value)) {
-                              return 'Please enter a valid email.';
+                            if (value == null ||  value.isEmpty) {
+                              return 'Please enter your email or phone number.';
                             }
-                            return null;
-                          },
+
+                              // 1. Remove any extra spaces
+    final input = value.trim();
+
+    // 2. Check if it is a valid Email
+    final bool isEmail = GetUtils.isEmail(input);
+                             // Regex for Email
+     final bool isPhone = RegExp(r'^(?:(?:\+|0{0,2})91(\s*[\-]\s*)?|[0]?)?[789]\d{9}$').hasMatch(input) || 
+                         RegExp(r'^[0-9]{10}$').hasMatch(input);
+
+    // 4. If it's neither, show error
+    if (!isEmail && !isPhone) {
+      return 'Enter a valid email or 10-digit phone number.';
+    }
+    return null; // Input is valid
+  },
                           ),
                           const SizedBox(height: 20),
                            TextFormField(
@@ -173,15 +188,11 @@ class LoginView extends StatelessWidget {
     if (_formKey.currentState!.validate()) {
       // If valid, call the controller
       controller.loginUser(
-        email: emailController.text.trim(),
+        identifier: identifierController.text.trim(),
         password: passwordController.text.trim(),
       );
     } else {
-      Get.snackbar(
-        "",
-        "Please check your email and password.",
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      CustomToast.showError("Try Again", "Please check your email and password");
     }
   }
 }

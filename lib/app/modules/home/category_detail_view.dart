@@ -151,7 +151,7 @@ class CategoryDetailView extends StatelessWidget {
                                       Text(
                                         "₹${product.displayPrice.toStringAsFixed(2)}",
                                         style: TextStyle(
-                                          color: Theme.of(context).primaryColor,
+                                          //color: Theme.of(context).primaryColor,
                                           fontWeight: FontWeight.bold,
                                           fontSize: 16,
                                         ),

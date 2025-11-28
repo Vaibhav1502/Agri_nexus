@@ -5,6 +5,7 @@ import 'package:agri_nexus_ht/app/modules/home/home_controller.dart';
 import 'package:agri_nexus_ht/app/modules/profile/profile_controller.dart';
 import 'package:agri_nexus_ht/app/routes/app_pages.dart';
 import 'package:agri_nexus_ht/app/services/avigation_service.dart';
+import 'package:agri_nexus_ht/utils/custom_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -30,7 +31,8 @@ class LoginController extends GetxController {
   // 👆 --- END OF FIX --- 👆
 
   Future<void> loginUser({
-    required String email,
+    required String identifier,
+    //required String email,
     required String password,
   }) async {
     isLoading.value = true;
@@ -41,7 +43,14 @@ class LoginController extends GetxController {
       authController.clearUser();
 
     final url = Uri.parse('$baseUrl/login');
-    final body = {"email": email, "password": password};
+    final isPhone = RegExp(r'^[0-9]+$').hasMatch(identifier);
+
+    final body = {
+        if (isPhone) "phone": identifier else "email": identifier,
+        "password": password
+      };
+
+   // final body = {"email": email, "password": password};
 
     try {
       final response = await http.post(
@@ -79,8 +88,8 @@ class LoginController extends GetxController {
         // }
         // // 👆 --- END OF REFRESH BLOCK --- 👆
 
-        
-        Get.snackbar("Success", "Login successful!", backgroundColor: Colors.green.shade600, colorText: Colors.white, snackPosition: SnackPosition.BOTTOM, margin: const EdgeInsets.all(10),duration: Duration(seconds: 2),animationDuration: const Duration(milliseconds: 600));
+        CustomToast.showSuccess("Welcome Back!", "Login successful");
+        //Get.snackbar("Success", "Login successful!", backgroundColor: Colors.green.shade600, colorText: Colors.white, snackPosition: SnackPosition.BOTTOM, margin: const EdgeInsets.all(10),duration: Duration(seconds: 2),animationDuration: const Duration(milliseconds: 600));
          NavigationService().redirectUser(); 
          //_redirectUser(); // 👈 CALL THE REDIRECT LOGIC
         // Future.delayed(const Duration(milliseconds: 800), () {
@@ -150,7 +159,8 @@ class LoginController extends GetxController {
     if (response.statusCode == 200 && data["success"] == true) {
       await storageService.clearToken();
        await authController.clearUser(); // Also clear user data
-      Get.snackbar("Success", data["message"] ?? "Logged out successfully", backgroundColor: Colors.green.shade600, colorText: Colors.white, snackPosition: SnackPosition.BOTTOM, margin: const EdgeInsets.all(10),duration: Duration(seconds: 2),animationDuration: const Duration(milliseconds: 600));
+       CustomToast.showSuccess("Logged out successfully","");
+      //Get.snackbar("Success", data["message"] ?? "Logged out successfully", backgroundColor: Colors.green.shade600, colorText: Colors.white, snackPosition: SnackPosition.BOTTOM, margin: const EdgeInsets.all(10),duration: Duration(seconds: 2),animationDuration: const Duration(milliseconds: 600));
       Get.offAllNamed(AppRoutes.login);
     } else {
       Get.snackbar("Error", data["message"] ?? "Logout failed");

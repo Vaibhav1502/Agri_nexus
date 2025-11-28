@@ -19,7 +19,7 @@ class WishlistView extends StatelessWidget {
         actions: [
           Obx(() => controller.wishlistItems.isNotEmpty
               ? IconButton(
-                  icon: const Icon(Icons.delete_forever, color: Colors.white),
+                  icon: const Icon(Icons.delete_forever, color: Colors.black),
                   tooltip: "Clear Wishlist",
                   onPressed: () {
                     controller.clearWishlist();

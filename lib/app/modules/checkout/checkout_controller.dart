@@ -8,6 +8,7 @@ import 'package:agri_nexus_ht/app/modules/cart/cart_controller.dart';
 import 'package:agri_nexus_ht/app/modules/home/home_controller.dart';
 import 'package:agri_nexus_ht/app/routes/app_pages.dart';
 import 'package:agri_nexus_ht/app/services/storage_service.dart';
+import 'package:agri_nexus_ht/utils/custom_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -101,18 +102,28 @@ class CheckoutController extends GetxController {
         body: jsonEncode(body),
       );
 
+        if (response.statusCode == 401 || 
+       (response.statusCode == 500 && response.body.contains("Unauthenticated"))) {
+      
+      print("🚨 Detected Invalid Token (Status: ${response.statusCode}). Logging out...");
+      Get.find<AuthController>().forceLogout();
+      return;
+    }
+
       final data = jsonDecode(response.body);
 
       // 5. Handle the response
       if ((response.statusCode == 200 || response.statusCode == 201) && data['success'] == true) {
         // Order placed successfully!
-        Get.snackbar(
-          "Success!",
-          data['message'] ?? "Your order has been placed successfully.",
-          backgroundColor: Colors.green,
-          colorText: Colors.white,
-        );
-          await cartController.clearCart();
+        CustomToast.showSuccess("Success!",
+          data['message'] ?? "Your order has been placed successfully.");
+        // Get.snackbar(
+        //   "Success!",
+        //   data['message'] ?? "Your order has been placed successfully.",
+        //   backgroundColor: Colors.green,
+        //   colorText: Colors.white,
+        // );
+          //await cartController.clearCart();
           
         // Clear the cart and navigate to the home or orders screen
         await Future.delayed(const Duration(seconds: 2));

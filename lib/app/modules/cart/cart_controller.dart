@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:agri_nexus_ht/utils/custom_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -171,11 +172,12 @@ class CartController extends GetxController {
         final data = jsonDecode(response.body);
 
         if (data["success"] == true) {
-          Get.snackbar(
-            "Success",
-            data["message"] ?? "Product added to cart!",
-             backgroundColor: Colors.green.shade600, colorText: Colors.white, snackPosition: SnackPosition.BOTTOM, margin: const EdgeInsets.all(10),duration: Duration(seconds: 2),animationDuration: const Duration(milliseconds: 600)
-          );
+          CustomToast.showSuccess("Product Added", "Product Added to Cart");
+          // Get.snackbar(
+          //   "Success",
+          //   data["message"] ?? "Product added to cart!",
+          //    backgroundColor: Colors.green.shade600, colorText: Colors.white, snackPosition: SnackPosition.BOTTOM, margin: const EdgeInsets.all(10),duration: Duration(seconds: 2),animationDuration: const Duration(milliseconds: 600)
+          // );
           await fetchCart();
          // await fetchCartCount();
         } else {
@@ -240,14 +242,14 @@ class CartController extends GetxController {
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         if (data["success"] == true) {
-          Get.snackbar(
-            "Success",
-            data["message"] ?? "Cart updated successfully!",
-            backgroundColor: Colors.green.shade600,
-            colorText: Colors.white,
-            snackPosition: SnackPosition.BOTTOM,
-            margin: const EdgeInsets.all(10),
-          );
+          // Get.snackbar(
+          //   "Success",
+          //   data["message"] ?? "Cart updated successfully!",
+          //   backgroundColor: Colors.green.shade600,
+          //   colorText: Colors.white,
+          //   snackPosition: SnackPosition.BOTTOM,
+          //   margin: const EdgeInsets.all(10),
+          // );
           await fetchCart();
           //await fetchCartCount();
         } else {
@@ -302,14 +304,14 @@ class CartController extends GetxController {
       final data = jsonDecode(response.body);
 
       if (data["success"] == true) {
-        Get.snackbar(
-          "Removed",
-          data["message"] ?? "Product removed from cart!",
-          backgroundColor: Colors.green.shade600,
-          colorText: Colors.white,
-          snackPosition: SnackPosition.BOTTOM,
-          margin: const EdgeInsets.all(10),
-        );
+        // Get.snackbar(
+        //   "Removed",
+        //   data["message"] ?? "Product removed from cart!",
+        //   backgroundColor: Colors.green.shade600,
+        //   colorText: Colors.white,
+        //   snackPosition: SnackPosition.BOTTOM,
+        //   margin: const EdgeInsets.all(10),
+        // );
         await fetchCart(); // refresh the cart
         //await fetchCartCount();
       } else {
@@ -364,11 +366,11 @@ Future<void> clearCart() async {
       final data = jsonDecode(response.body);
 
       if (data["success"] == true) {
-        
-        Get.snackbar(
-          "Cart Cleared",
-          data["message"] ?? "All items removed from cart!", backgroundColor: Colors.green.shade600, colorText: Colors.white, snackPosition: SnackPosition.BOTTOM, margin: const EdgeInsets.all(10),duration: Duration(seconds: 2),animationDuration: const Duration(milliseconds: 600),
-        );
+        CustomToast.showSuccess("Cart Cleared", "All items removed from cart!");
+        // Get.snackbar(
+        //   "Cart Cleared",
+        //   data["message"] ?? "All items removed from cart!", backgroundColor: Colors.green.shade600, colorText: Colors.white, snackPosition: SnackPosition.BOTTOM, margin: const EdgeInsets.all(10),duration: Duration(seconds: 2),animationDuration: const Duration(milliseconds: 600),
+        // );
          cartItems.clear();
         _clearTotals();
         // await fetchCart(); // refresh cart view

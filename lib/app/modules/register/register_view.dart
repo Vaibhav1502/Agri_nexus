@@ -186,23 +186,25 @@ class RegisterView extends StatelessWidget {
                               TextFormField(
                                 controller: controller.gstController,
                                 decoration: const InputDecoration(
-                                  labelText: "GST Number *",
+                                  labelText: "GST Number (Optional)",
                                   prefixIcon: Icon(Icons.receipt_long),
                                 ),
                                 textCapitalization: TextCapitalization.characters,
                                 validator: (value) {
                                   if (isDealer) {
-                                    if (value == null || value.trim().isEmpty) {
-                                      return 'GST number is required.';
-                                    }
-                                    // Basic GST Regex
-                                    final gstRegex = RegExp(r'^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$');
-                                    if (!gstRegex.hasMatch(value.toUpperCase())) {
-                                      return 'Enter a valid 15-char GSTIN.';
-                                    }
+                                    // if (value == null || value.trim().isEmpty) {
+                                    //   return 'GST number is required.';
+                                    // }
+                                    // // Basic GST Regex
+                                    // final gstRegex = RegExp(r'^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$');
+                                    // if (!gstRegex.hasMatch(value.toUpperCase())) {
+                                    //   return 'Enter a valid 15-char GSTIN.';
+                                    // }
+                                     return null;
                                   }
                                   return null;
                                 },
+                                
                               ),
                               const SizedBox(height: 15),
                               TextFormField(
@@ -255,7 +257,7 @@ const SizedBox(height: 15),
                             
                             // --- SUBMIT BUTTON ---
                             controller.isLoading.value
-                                ? const CircularProgressIndicator()
+                                ? Center(child: const CircularProgressIndicator())
                                 : ElevatedButton(
                                     onPressed: () {
                                       if (_formKey.currentState!.validate()) {

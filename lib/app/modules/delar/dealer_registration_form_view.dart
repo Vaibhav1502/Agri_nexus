@@ -39,15 +39,16 @@ class DealerRegistrationFormView extends StatelessWidget {
                 controller: controller.gstController,
                 decoration: const InputDecoration(labelText: "GST Number"),
                  // 👇 ADD VALIDATOR
-        validator: (value) {
-          if (value == null || value.trim().isEmpty) {
-            return 'GST number is required.';
-          }
-          if (value.length != 15) {
-            return 'GST number must be 15 characters long.';
-          }
-          return null; // Return null if the input is valid
-        },
+        // validator: (value) {
+        //    return null;
+        //   // if (value == null || value.trim().isEmpty) {
+        //   //   return 'GST number is required.';
+        //   // }
+        //   // if (value.length != 15) {
+        //   //   return 'GST number must be 15 characters long.';
+        //   // }
+        //   // return null; // Return null if the input is valid
+        // },
       
               ),
               const SizedBox(height: 16),

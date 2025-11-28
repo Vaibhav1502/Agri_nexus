@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:agri_nexus_ht/app/controller/auth_controller.dart';
 import 'package:agri_nexus_ht/app/services/storage_service.dart';
+import 'package:agri_nexus_ht/utils/custom_toast.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
@@ -79,10 +80,19 @@ class ProfileController extends GetxController {
         }),
       );
 
+       if (response.statusCode == 401 || 
+       (response.statusCode == 500 && response.body.contains("Unauthenticated"))) {
+      
+      print("🚨 Detected Invalid Token (Status: ${response.statusCode}). Logging out...");
+      Get.find<AuthController>().forceLogout();
+      return;
+    }
+
       final data = json.decode(response.body);
 
       if (response.statusCode == 200 && data['success'] == true) {
-        Get.snackbar('Success', data['message']);
+        CustomToast.showSuccess("Updated", "Profile updated successfully");
+        //Get.snackbar('Success', data['message']);
         userProfile.value = data['data']['user'];
       } else {
         Get.snackbar('Error', data['message'] ?? 'Profile update failed');

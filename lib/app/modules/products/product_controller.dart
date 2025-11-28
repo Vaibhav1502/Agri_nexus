@@ -24,7 +24,7 @@ class ProductController extends GetxController {
     try {
       final token = await storage.getToken();
       // Use the main products endpoint
-      final url = Uri.parse("https://nexus.heuristictechpark.com/api/v1/products"); 
+      final url = Uri.parse("$baseUrl/products"); 
 
       final response = await http.get(url, headers: {
         'Accept': 'application/json',

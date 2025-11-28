@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:agri_nexus_ht/app/controller/auth_controller.dart';
 import 'package:agri_nexus_ht/app/data/models/order_model.dart';
 import 'package:agri_nexus_ht/app/services/storage_service.dart';
 import 'package:get/get.dart';
@@ -30,6 +31,14 @@ class OrderController extends GetxController {
         Uri.parse('$baseUrl/orders'),
         headers: {'Authorization': 'Bearer $token'},
       );
+
+        if (response.statusCode == 401 || 
+       (response.statusCode == 500 && response.body.contains("Unauthenticated"))) {
+      
+      print("🚨 Detected Invalid Token (Status: ${response.statusCode}). Logging out...");
+      Get.find<AuthController>().forceLogout();
+      return;
+    }
 
        // 👇 --- THIS IS THE CRITICAL PART - ADD THIS LOGGING --- 👇
       print("--- 📝 Order API Response ---");
